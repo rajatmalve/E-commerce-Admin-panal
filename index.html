@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Management Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h4 class="sidebar-title">Commerce Pro</h4>
+            <button class="btn btn-link sidebar-toggle d-lg-none" onclick="toggleSidebar()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#" onclick="showPage('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('products')">
+                        <i class="fas fa-box"></i>
+                        <span>Products</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('orders')">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Orders</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('customers')">
+                        <i class="fas fa-users"></i>
+                        <span>Customers</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('marketing')">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>Marketing</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('analytics')">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('settings')">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center">
+                            <button class="btn btn-link d-lg-none me-3" onclick="toggleSidebar()">
+                                <i class="fas fa-bars"></i>
+                            </button>
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" class="form-control" placeholder="Search products, orders, customers...">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center justify-content-end">
+                            <div class="notification-icon me-3">
+                                <i class="fas fa-bell"></i>
+                                <span class="badge">3</span>
+                            </div>
+                            <div class="user-profile">
+                                <div class="user-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="user-info d-none d-sm-block">
+                                    <div class="user-name">Admin User</div>
+                                    <div class="user-email">admin@example.com</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="content">
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page active">
+                <div class="container-fluid">
+                    <div class="page-header">
+                        <h1>Dashboard Overview</h1>
+                        <p>Welcome back! Here's what's happening with your store today.</p>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="row mb-4">
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-info">
+                                        <h6>Total Revenue</h6>
+                                        <h3>₹2,45,680</h3>
+                                    </div>
+                                    <div class="stat-icon revenue">
+                                        <i class="fas fa-rupee-sign"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-trend">
+                                    <i class="fas fa-arrow-up text-success"></i>
+                                    <span class="text-success">+12.5%</span>
+                                    <span class="text-muted">vs last month</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-info">
+                                        <h6>Orders Today</h6>
+                                        <h3>156</h3>
+                                    </div>
+                                    <div class="stat-icon orders">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-trend">
+                                    <i class="fas fa-arrow-up text-success"></i>
+                                    <span class="text-success">+8.2%</span>
+                                    <span class="text-muted">vs last month</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-info">
+                                        <h6>Active Customers</h6>
+                                        <h3>2,847</h3>
+                                    </div>
+                                    <div class="stat-icon customers">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-trend">
+                                    <i class="fas fa-arrow-up text-success"></i>
+                                    <span class="text-success">+15.3%</span>
+                                    <span class="text-muted">vs last month</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-info">
+                                        <h6>Low Stock Items</h6>
+                                        <h3>23</h3>
+                                    </div>
+                                    <div class="stat-icon stock">
+                                        <i class="fas fa-box"></i>
+                                    </div>
+                                </div>
+                                <div class="stat-trend">
+                                    <i class="fas fa-arrow-down text-danger"></i>
+                                    <span class="text-danger">-5.1%</span>
+                                    <span class="text-muted">vs last month</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Recent Orders -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Recent Orders</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="order-item">
+                                        <div class="order-info">
+                                            <div class="order-id">#12547</div>
+                                            <span class="badge badge-processing">Processing</span>
+                                            <div class="order-customer">Rajesh Kumar</div>
+                                            <div class="order-time">2 mins ago</div>
+                                        </div>
+                                        <div class="order-amount">₹1,250</div>
+                                    </div>
+                                    <div class="order-item">
+                                        <div class="order-info">
+                                            <div class="order-id">#12546</div>
+                                            <span class="badge badge-shipped">Shipped</span>
+                                            <div class="order-customer">Priya Sharma</div>
+                                            <div class="order-time">5 mins ago</div>
+                                        </div>
+                                        <div class="order-amount">₹890</div>
+                                    </div>
+                                    <div class="order-item">
+                                        <div class="order-info">
+                                            <div class="order-id">#12545</div>
+                                            <span class="badge badge-delivered">Delivered</span>
+                                            <div class="order-customer">Amit Singh</div>
+                                            <div class="order-time">10 mins ago</div>
+                                        </div>
+                                        <div class="order-amount">₹2,100</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Quick Actions</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-6 mb-3">
+                                            <div class="quick-action">
+                                                <i class="fas fa-box"></i>
+                                                <h6>Add Product</h6>
+                                                <p>Create new product listing</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 mb-3">
+                                            <div class="quick-action">
+                                                <i class="fas fa-users"></i>
+                                                <h6>View Customers</h6>
+                                                <p>Manage customer data</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 mb-3">
+                                            <div class="quick-action">
+                                                <i class="fas fa-shopping-cart"></i>
+                                                <h6>Process Orders</h6>
+                                                <p>Handle pending orders</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 mb-3">
+                                            <div class="quick-action">
+                                                <i class="fas fa-chart-line"></i>
+                                                <h6>View Analytics</h6>
+                                                <p>Check performance metrics</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Page -->
+            <div id="products-page" class="page">
+                <div class="container-fluid">
+                    <div class="page-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h1>Product Management</h1>
+                                <p>Manage your product catalog, inventory, and pricing</p>
+                            </div>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add Product
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" class="form-control" placeholder="Search products...">
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <select class="form-select">
+                                        <option>All Categories</option>
+                                        <option>Clothing</option>
+                                        <option>Electronics</option>
+                                        <option>Beauty</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <button class="btn btn-outline-secondary w-100">
+                                        <i class="fas fa-filter"></i> More Filters
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Table -->
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th>MRP</th>
+                                        <th>Selling Price</th>
+                                        <th>Stock</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="product-info">
+                                                <img src="https://images.pexels.com/photos/996329/pexels-photo-996329.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="Product" class="product-image">
+                                                <div>
+                                                    <div class="product-name">Premium Cotton T-Shirt</div>
+                                                    <div class="product-id">ID: #1</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Clothing</td>
+                                        <td>₹899</td>
+                                        <td><strong>₹599</strong></td>
+                                        <td>150</td>
+                                        <td><span class="badge badge-active">Active</span></td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-outline-primary"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="product-info">
+                                                <img src="https://images.pexels.com/photos/3587478/pexels-photo-3587478.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="Product" class="product-image">
+                                                <div>
+                                                    <div class="product-name">Wireless Bluetooth Headphones</div>
+                                                    <div class="product-id">ID: #2</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Electronics</td>
+                                        <td>₹2999</td>
+                                        <td><strong>₹1999</strong></td>
+                                        <td>45</td>
+                                        <td><span class="badge badge-active">Active</span></td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-outline-primary"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Page -->
+            <div id="orders-page" class="page">
+                <div class="container-fluid">
+                    <div class="page-header">
+                        <h1>Order Management</h1>
+                        <p>Track and manage all customer orders from processing to delivery</p>
+                    </div>
+
+                    <!-- Order Stats -->
+                    <div class="row mb-4">
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon processing">
+                                        <i class="fas fa-box"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>45</h3>
+                                        <h6>Processing</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon shipped">
+                                        <i class="fas fa-truck"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>23</h3>
+                                        <h6>Shipped</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon delivered">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>127</h3>
+                                        <h6>Delivered</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon pending">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>12</h3>
+                                        <h6>Pending</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Table -->
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Items</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Payment</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-box me-2"></i>
+                                                <strong>#12547</strong>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div>
+                                                <div class="fw-bold">Rajesh Kumar</div>
+                                                <small class="text-muted">Mumbai, Maharashtra</small>
+                                            </div>
+                                        </td>
+                                        <td>3 items</td>
+                                        <td><strong>₹1,250</strong></td>
+                                        <td><span class="badge badge-processing">Processing</span></td>
+                                        <td><span class="badge badge-paid">Paid</span></td>
+                                        <td>2024-01-15</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">View Details</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-truck me-2"></i>
+                                                <strong>#12546</strong>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div>
+                                                <div class="fw-bold">Priya Sharma</div>
+                                                <small class="text-muted">Delhi, New Delhi</small>
+                                            </div>
+                                        </td>
+                                        <td>1 item</td>
+                                        <td><strong>₹890</strong></td>
+                                        <td><span class="badge badge-shipped">Shipped</span></td>
+                                        <td><span class="badge badge-paid">Paid</span></td>
+                                        <td>2024-01-15</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">View Details</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Page -->
+            <div id="customers-page" class="page">
+                <div class="container-fluid">
+                    <div class="page-header">
+                        <h1>Customer Management</h1>
+                        <p>Manage customer relationships, loyalty points, and segments</p>
+                    </div>
+
+                    <!-- Customer Stats -->
+                    <div class="row mb-4">
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon customers">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>2,847</h3>
+                                        <h6>Total Customers</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon vip">
+                                        <i class="fas fa-crown"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>156</h3>
+                                        <h6>VIP Customers</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon new">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>234</h3>
+                                        <h6>New This Month</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon revenue">
+                                        <i class="fas fa-trophy"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>₹18.5L</h3>
+                                        <h6>Total Revenue</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customers Table -->
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Contact</th>
+                                        <th>Orders</th>
+                                        <th>Total Spent</th>
+                                        <th>Loyalty Points</th>
+                                        <th>Segment</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="customer-info">
+                                                <div class="customer-avatar">RK</div>
+                                                <div>
+                                                    <div class="fw-bold">Rajesh Kumar</div>
+                                                    <small class="text-muted">Joined 2023-06-15</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div>
+                                                <div>rajesh@example.com</div>
+                                                <small class="text-muted">+91 98765 43210</small>
+                                            </div>
+                                        </td>
+                                        <td><strong>15</strong></td>
+                                        <td><strong>₹25,670</strong></td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-trophy text-warning me-1"></i>
+                                                1,250
+                                            </div>
+                                        </td>
+                                        <td><span class="badge badge-vip">VIP</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">View Profile</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marketing Page -->
+            <div id="marketing-page" class="page">
+                <div class="container-fluid">
+                    <div class="page-header">
+                        <h1>Marketing & Promotions</h1>
+                        <p>Create campaigns, manage promotions, and setup product recommendations</p>
+                    </div>
+
+                    <!-- Marketing Stats -->
+                    <div class="row mb-4">
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon campaigns">
+                                        <i class="fas fa-bullhorn"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>12</h3>
+                                        <h6>Active Campaigns</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon conversion">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>18.5%</h3>
+                                        <h6>Conversion Rate</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon reach">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>2.3K</h3>
+                                        <h6>Campaign Reach</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon revenue">
+                                        <i class="fas fa-gift"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>₹2.8L</h3>
+                                        <h6>Campaign Revenue</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Active Campaigns -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5>Active Campaigns</h5>
+                                    <button class="btn btn-primary btn-sm">Create Campaign</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="campaign-item">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div>
+                                                <h6>Diwali Special Sale</h6>
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-tag me-1"></i>
+                                                    <small>25% OFF</small>
+                                                </div>
+                                            </div>
+                                            <span class="badge badge-active">Active</span>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <small class="text-muted">Duration</small>
+                                                <div class="fw-bold">2024-01-10 to 2024-01-25</div>
+                                            </div>
+                                            <div class="col-6">
+                                                <small class="text-muted">Performance</small>
+                                                <div class="fw-bold">234 orders • ₹1,25,000</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Product Recommendations</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="recommendation-item">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h6>Frequently Bought Together</h6>
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-star text-warning me-1"></i>
+                                                <span class="fw-bold">23%</span>
+                                            </div>
+                                        </div>
+                                        <ul class="list-unstyled mb-2">
+                                            <li><small>• T-Shirt + Jeans</small></li>
+                                            <li><small>• Headphones + Case</small></li>
+                                        </ul>
+                                        <div>
+                                            <button class="btn btn-sm btn-primary me-2">Configure</button>
+                                            <button class="btn btn-sm btn-outline-secondary">View Analytics</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Page -->
+            <div id="analytics-page" class="page">
+                <div class="container-fluid">
+                    <div class="page-header">
+                        <h1>Analytics & Reports</h1>
+                        <p>Comprehensive insights into sales, customers, and business performance</p>
+                    </div>
+
+                    <!-- Key Metrics -->
+                    <div class="row mb-4">
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon revenue">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>₹3.2L</h3>
+                                        <h6>This Month Revenue</h6>
+                                        <small class="text-success">+15.3% vs last month</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon orders">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>1,847</h3>
+                                        <h6>Total Orders</h6>
+                                        <small class="text-success">+8.7% vs last month</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon visitors">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>24.5K</h3>
+                                        <h6>Website Visitors</h6>
+                                        <small class="text-success">+22.1% vs last month</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <div class="stat-card">
+                                <div class="stat-content">
+                                    <div class="stat-icon conversion">
+                                        <i class="fas fa-percentage"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>7.8%</h3>
+                                        <h6>Conversion Rate</h6>
+                                        <small class="text-success">+1.2% vs last month</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Sales Chart -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Sales Performance</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container">
+                                        <div class="chart-bar">
+                                            <div class="bar-item">
+                                                <div class="bar" style="height: 40px;"></div>
+                                                <div class="bar-label">
+                                                    <strong>Jan</strong>
+                                                    <small>234 orders</small>
+                                                    <div class="fw-bold">₹45,000</div>
+                                                </div>
+                                            </div>
+                                            <div class="bar-item">
+                                                <div class="bar" style="height: 50px;"></div>
+                                                <div class="bar-label">
+                                                    <strong>Feb</strong>
+                                                    <small>278 orders</small>
+                                                    <div class="fw-bold">₹52,000</div>
+                                                </div>
+                                            </div>
+                                            <div class="bar-item">
+                                                <div class="bar" style="height: 60px;"></div>
+                                                <div class="bar-label">
+                                                    <strong>Mar</strong>
+                                                    <small>312 orders</small>
+                                                    <div class="fw-bold">₹61,000</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Top Products -->
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Top Performing Products</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="product-performance">
+                                        <div class="performance-item">
+                                            <div class="flex-grow-1">
+                                                <div class="fw-bold">Premium Cotton T-Shirt</div>
+                                                <small class="text-muted">234 units sold</small>
+                                            </div>
+                                            <div class="text-end">
+                                                <div class="fw-bold">₹1,40,400</div>
+                                                <div class="progress" style="width: 60px; height: 4px;">
+                                                    <div class="progress-bar" style="width: 78%;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings-page" class="page">
+                <div class="container-fluid">
+                    <div class="page-header">
+                        <h1>Settings & Configuration</h1>
+                        <p>Manage system settings, permissions, and integrations</p>
+                    </div>
+
+                    <!-- Quick Settings -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5>Quick Settings</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="setting-item">
+                                        <div>
+                                            <div class="fw-bold">Free Shipping Above</div>
+                                        </div>
+                                        <input type="text" class="form-control form-control-sm" value="₹999" style="width: 100px;">
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="setting-item">
+                                        <div>
+                                            <div class="fw-bold">COD Fee</div>
+                                        </div>
+                                        <input type="text" class="form-control form-control-sm" value="₹25" style="width: 100px;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Sections -->
+                    <div class="row">
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="d-flex align-items-center">
+                                        <div class="setting-icon me-3">
+                                            <i class="fas fa-shield-alt"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-0">Role-Based Access</h5>
+                                            <small class="text-muted">Manage admin, warehouse, and customer support roles</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="setting-list">
+                                        <div class="setting-list-item">
+                                            <span>Admin Permissions</span>
+                                            <button class="btn btn-sm btn-primary">Configure</button>
+                                        </div>
+                                        <div class="setting-list-item">
+                                            <span>Warehouse Access</span>
+                                            <button class="btn btn-sm btn-primary">Configure</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="d-flex align-items-center">
+                                        <div class="setting-icon me-3">
+                                            <i class="fas fa-file-invoice"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-0">Tax Compliance</h5>
+                                            <small class="text-muted">GST settings, HSN/SAC codes, and tax reports</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="setting-list">
+                                        <div class="setting-list-item">
+                                            <span>GST Configuration</span>
+                                            <button class="btn btn-sm btn-primary">Configure</button>
+                                        </div>
+                                        <div class="setting-list-item">
+                                            <span>HSN Code Management</span>
+                                            <button class="btn btn-sm btn-primary">Configure</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
